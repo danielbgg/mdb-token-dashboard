@@ -1,5 +1,7 @@
-import "dotenv/config";
 import { z } from "zod";
+import { loadEnv } from "./load-env.js";
+
+loadEnv();
 
 const envSchema = z.object({
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),

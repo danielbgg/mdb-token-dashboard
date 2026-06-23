@@ -1,6 +1,8 @@
-import "dotenv/config";
 import { randomUUID } from "node:crypto";
 import { MongoClient } from "mongodb";
+import { loadEnv } from "../lib/load-env.js";
+
+loadEnv();
 
 const MONGODB_URI = process.env.MONGODB_URI;
 const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME;
