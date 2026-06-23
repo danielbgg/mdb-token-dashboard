@@ -1,50 +1,91 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: template -> 1.0.0
+Modified principles:
+- [PRINCIPLE_1_NAME] -> I. Code Quality Is a Release Gate
+- [PRINCIPLE_2_NAME] -> II. Tests Prove Behavior
+- [PRINCIPLE_3_NAME] -> III. UX Consistency Is Product Quality
+- [PRINCIPLE_4_NAME] -> IV. Performance Budgets Are Non-Negotiable
+Added sections:
+- Engineering Standards
+- Delivery Workflow & Quality Gates
+Removed sections:
+- [PRINCIPLE_5_NAME] placeholder
+- [SECTION_2_NAME] placeholder
+- [SECTION_3_NAME] placeholder
+Templates requiring updates:
+- ✅ .specify/templates/plan-template.md
+- ✅ .specify/templates/spec-template.md
+- ✅ .specify/templates/tasks-template.md
+Follow-up TODOs:
+- None
+-->
+
+# MDB Token Dashboard Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality Is a Release Gate
+All production code MUST be readable, modular, and maintainable. Every change MUST include
+clear naming, bounded function/class responsibilities, and static analysis compliance (lint,
+type checks, formatting) with no unresolved errors. Pull requests MUST not merge with
+unreviewed TODOs in modified production paths.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: Sustainable delivery depends on reducing defect injection and keeping change cost
+predictable as the codebase grows.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Tests Prove Behavior
+Every behavior change MUST be covered by automated tests at the appropriate level
+(unit/integration/end-to-end) and MUST fail before implementation when introducing new
+behavior. Bug fixes MUST include a regression test that reproduces the issue. Flaky tests MUST
+be fixed or removed before merge; retry-only strategies are not acceptable evidence.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: Test evidence is the primary proof that shipped behavior matches intended behavior
+and remains stable over time.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. UX Consistency Is Product Quality
+User-facing experiences MUST follow shared interaction patterns, terminology, accessibility
+baselines, and visual hierarchy across screens and flows. New UI work MUST align with existing
+design tokens/components or explicitly define and document new tokens before use. Core flows
+MUST be usable on mobile and desktop viewports supported by the project.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: Consistency reduces user errors, lowers cognitive load, and improves trust in the
+product.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Performance Budgets Are Non-Negotiable
+Features MUST define measurable performance budgets during planning and validate them before
+release. At minimum, each feature MUST identify latency targets for key interactions and the
+expected impact on memory/network utilization where relevant. Changes that exceed agreed
+budgets MUST not ship without an approved exception and a remediation plan.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: Explicit budgets prevent gradual performance regressions and protect user experience
+as feature complexity increases.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Engineering Standards
+
+- Code MUST pass linting, formatting, and type checks in CI before merge.
+- Dependencies MUST be actively maintained; adding unmaintained packages is prohibited unless
+	risk is documented and accepted.
+- Accessibility for user-facing changes MUST include keyboard navigation, semantic structure,
+	and contrast checks appropriate to the UI surface.
+- Performance-sensitive paths SHOULD include instrumentation or benchmark coverage when practical.
+
+## Delivery Workflow & Quality Gates
+
+- Specification, plan, and tasks MUST explicitly address code quality, tests, UX consistency,
+	and performance requirements.
+- PR review MUST verify test coverage sufficiency, UX consistency, and performance impact notes.
+- Release candidates MUST pass all automated checks and critical-path manual UX validation.
+- Exceptions to any principle MUST be documented in the PR with owner, scope, expiry date,
+	and rollback/remediation strategy.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting local practices for this repository. Amendments require:
+1) a documented proposal, 2) reviewer approval from maintainers, and 3) updates to dependent
+templates and process docs in the same change. Versioning follows semantic versioning:
+MAJOR for incompatible governance changes, MINOR for new principles or materially expanded
+requirements, and PATCH for clarifications that do not alter enforcement intent. Compliance is
+checked during planning, code review, and pre-release verification.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-23 | **Last Amended**: 2026-06-23

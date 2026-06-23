@@ -40,7 +40,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Code Quality Gate: Identify linting, formatting, and type-check commands that block merge.
+- Testing Gate: Define required unit/integration/e2e coverage for this feature and regression test scope.
+- UX Consistency Gate: Document reused design tokens/components and accessibility checks for affected flows.
+- Performance Gate: Define measurable budgets (latency/memory/network as applicable) and validation method.
+
+If any gate is unresolved, stop and record a clarification item before continuing.
 
 ## Project Structure
 

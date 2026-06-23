@@ -98,6 +98,31 @@
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
+### Testing & Quality Requirements *(mandatory)*
+
+- **TQ-001**: Feature MUST define automated test coverage for changed behavior (unit,
+  integration, and end-to-end where applicable).
+- **TQ-002**: Bug fix work MUST include a regression test that fails before the fix and
+  passes after implementation.
+- **TQ-003**: Feature MUST list required quality checks (lint, format, type checks,
+  security/static checks if applicable) that must pass before merge.
+
+### User Experience Consistency Requirements *(mandatory for user-facing changes)*
+
+- **UX-001**: Feature MUST identify existing design tokens/components/patterns to reuse.
+- **UX-002**: Feature MUST define accessibility expectations for impacted flows (keyboard,
+  semantics, contrast, and screen-reader behavior where applicable).
+- **UX-003**: Feature MUST state viewport/device support expectations for affected journeys.
+
+### Performance Requirements *(mandatory)*
+
+- **PRF-001**: Feature MUST define measurable performance budgets for key user/system
+  interactions (for example, p95 latency, render time, memory ceiling, or throughput).
+- **PRF-002**: Feature MUST define how budgets are validated (automated benchmark,
+  integration test, telemetry check, or manual profiling protocol).
+- **PRF-003**: Feature MUST describe expected operational impact and fallback behavior if
+  budgets are exceeded.
+
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
